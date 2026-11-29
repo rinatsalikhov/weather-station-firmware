@@ -427,13 +427,13 @@ void loop() {
       anim.setEffect(SegEffect::TwistFill);
       anim.start();
 
-      anim.setCursor(5-min((int)(temperature.length()), 5));
+      anim.setCursor(temperature == "err" ? 1 : 5-min((int)(temperature.length()), 5));
       anim.print(temperature);
 
       anim.setCursor(humidity.length() == 5 ? 4 : 5);
       anim.print(humidity);
       
-      anim.setCursor(12);
+      anim.setCursor(pressure == "err" ? 13 : 12);
       anim.print(pressure);
       anim.waitEnd();
 
